@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
+import { portfolioData } from '../data/portfolio';
 
 const Header = () => {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
+  const { header, personalInfo } = portfolioData;
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -36,13 +38,6 @@ const Header = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navItems = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Work', href: '#projects' },
-    { name: 'Contact', href: '#contact' }
-  ];
-
   return (
     <>
       {/* Global Scroll Progress Bar */}
@@ -64,12 +59,12 @@ const Header = () => {
           whileHover={{ opacity: 0.7 }}
           className="text-xl font-light tracking-wide"
         >
-          <span className="font-light">JASHWA</span>
-          <span className="font-light text-gray-500">.DEV</span>
+          <span className="font-light">{personalInfo.logo.firstName}</span>
+          <span className="font-light text-gray-500">{personalInfo.logo.lastName}</span>
         </motion.a>
 
         <div className="hidden md:flex gap-12">
-          {navItems.map((item) => (
+          {header.navItems.map((item) => (
             <a
               key={item.name}
               href={item.href}
@@ -89,7 +84,7 @@ const Header = () => {
           whileHover={{ scale: 0.98 }}
           className="text-sm tracking-wide text-gray-400 hover:text-white transition-colors duration-300"
         >
-          Let's connect →
+          {header.connectText}
         </motion.a>
       </div>
     </motion.nav>

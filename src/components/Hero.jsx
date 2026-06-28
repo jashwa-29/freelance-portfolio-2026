@@ -1,5 +1,6 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { motion, useMotionValue, useSpring, useTransform, useAnimation } from 'framer-motion';
+import { portfolioData } from '../data/portfolio';
 
 const MagneticButton = ({ children, className, href }) => {
   const ref = useRef(null);
@@ -48,12 +49,12 @@ const SplitText = ({ text, delay = 0, className = "" }) => {
         <motion.span
           key={index}
           className="inline-block"
-          initial={{ y: "100%", opacity: 0, rotateZ: 10, scale: 0.8 }}
+          initial={{ y: "100%", opacity: 0, rotateZ: 8, scale: 0.85 }}
           animate={{ y: 0, opacity: 1, rotateZ: 0, scale: 1 }}
           transition={{ 
-            duration: 0.8, 
+            duration: 0.7, 
             ease: [0.2, 0.65, 0.3, 0.9], 
-            delay: delay + index * 0.03 
+            delay: delay + index * 0.02
           }}
         >
           {char === ' ' ? '\u00A0' : char}
@@ -85,10 +86,11 @@ const Hero = () => {
   const containerRef = useRef(null);
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
+  const { hero } = portfolioData;
   
   // Spotlight
-  const spotlightX = useSpring(useMotionValue(window.innerWidth / 2), { stiffness: 50, damping: 20 });
-  const spotlightY = useSpring(useMotionValue(window.innerHeight / 2), { stiffness: 50, damping: 20 });
+  const spotlightX = useSpring(useMotionValue(typeof window !== 'undefined' ? window.innerWidth / 2 : 760), { stiffness: 50, damping: 20 });
+  const spotlightY = useSpring(useMotionValue(typeof window !== 'undefined' ? window.innerHeight / 2 : 400), { stiffness: 50, damping: 20 });
 
   const handleGlobalMouseMove = (e) => {
     const { clientX, clientY } = e;
@@ -158,16 +160,16 @@ const Hero = () => {
           >
             <p className="text-gray-400 text-sm tracking-[0.4em] uppercase mb-8 flex items-center gap-4">
               <span className="w-2 h-2 rounded-full bg-gray-500 animate-pulse" />
-              Crafting Digital Experiences
+              {hero.tagline}
             </p>
           </motion.div>
           
           <div className="mb-10 perspective-1000">
             <h1 className="text-5xl md:text-6xl lg:text-[6rem] font-light leading-[1.1] text-gray-200">
-              <SplitText text="Jashwa" delay={0.6} />
+              <SplitText text={hero.heading1} delay={0.6} />
             </h1>
             <h1 className="text-4xl md:text-6xl lg:text-[5.5rem] font-medium leading-[1.1] text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-300 to-gray-600 animate-gradient pb-4">
-              <SplitText text="Full Stack Developer" delay={0.9} />
+              <SplitText text={hero.heading2} delay={0.9} />
             </h1>
           </div>
           
@@ -175,11 +177,9 @@ const Hero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 1.2 }}
-            className="text-gray-400 text-lg md:text-2xl leading-relaxed max-w-2xl mb-14 font-light"
-          >
-            I build exceptional digital experiences with precision, elegance, 
-            and attention to every detail. Where <span className="text-gray-200 font-medium border-b border-gray-600 pb-1">code meets art</span>.
-          </motion.p>
+            className="text-gray-400 text-lg md:text-xl leading-relaxed max-w-2xl mb-10 font-light"
+            dangerouslySetInnerHTML={{ __html: hero.description }}
+          />
           
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -192,7 +192,7 @@ const Hero = () => {
               className="px-10 py-5 bg-white text-black hover:bg-gray-200 transition-colors duration-300 text-sm tracking-widest uppercase rounded-full group"
             >
               <span className="font-semibold flex items-center gap-3">
-                View Work 
+                {hero.ctaProjects} 
                 <span className="w-2 h-2 rounded-full bg-black group-hover:scale-150 transition-transform duration-300" />
               </span>
             </MagneticButton>
@@ -201,7 +201,7 @@ const Hero = () => {
               href="#contact" 
               className="px-10 py-5 border border-gray-700 rounded-full text-sm tracking-widest uppercase text-gray-300 hover:text-white hover:border-gray-500 transition-all duration-300 flex items-center gap-3 group"
             >
-              <span className="font-medium">Get in Touch</span>
+              <span className="font-medium">{hero.ctaContact}</span>
               <span className="group-hover:translate-x-2 transition-transform duration-300">→</span>
             </MagneticButton>
           </motion.div>

@@ -34,7 +34,7 @@ function App() {
         <Projects />
         <Skills />
         <WhyChooseMe />
-        <Testimonials />
+        {/* <Testimonials /> */}
         <Contact />
       </main>
       <Footer />

@@ -1,36 +1,6 @@
 import React, { useRef, useEffect } from 'react';
 import { motion, useMotionValue, useTransform, useSpring, useInView, useMotionTemplate } from 'framer-motion';
-
-const services = [
-  {
-    id: 1,
-    title: 'Web Development',
-    description: 'Modern, responsive websites built with React and cutting-edge technologies. Scalable, fast, and future-proof.',
-    icon: '⎋',
-    delay: 0.1
-  },
-  {
-    id: 2,
-    title: 'UI/UX Design',
-    description: 'Intuitive interfaces that prioritize user experience and visual harmony. Every interaction tells a story.',
-    icon: '◈',
-    delay: 0.2
-  },
-  {
-    id: 3,
-    title: 'Performance Optimization',
-    description: 'Lightning-fast loading times and smooth interactions. Your users won\'t wait, and neither should your site.',
-    icon: '⚡',
-    delay: 0.3
-  },
-  {
-    id: 4,
-    title: 'Technical Consulting',
-    description: 'Strategic guidance for your digital projects and technical decisions. From architecture to execution.',
-    icon: '∞',
-    delay: 0.4
-  }
-];
+import { portfolioData } from '../data/portfolio';
 
 // Reusable Animated Counter
 const AnimatedCounter = ({ value, prefix = "", suffix = "", delay = 0 }) => {
@@ -176,6 +146,7 @@ const ServiceCard = ({ service, inView }) => {
 const Services = () => {
   const ref = useRef(null);
   const inView = useInView(ref, { triggerOnce: true, threshold: 0.1 });
+  const { services } = portfolioData;
 
   return (
     <section id="services" ref={ref} className="py-20 md:py-28 lg:py-32 relative overflow-hidden bg-elegant-dark">
@@ -196,20 +167,20 @@ const Services = () => {
           />
           <p className="text-gray-500 text-xs tracking-[0.4em] uppercase mb-6 flex items-center justify-center gap-3">
             <span className="w-8 h-[1px] bg-gray-600" />
-            Premium Services
+            {services.tagline}
             <span className="w-8 h-[1px] bg-gray-600" />
           </p>
           <h2 className="text-4xl md:text-5xl lg:text-7xl font-light tracking-tight">
-            <RevealText text="Expertise that" delay={0.4} /> <br />
+            <RevealText text={services.headingLine1} delay={0.4} /> <br />
             <span className="font-medium text-transparent bg-clip-text bg-gradient-to-r from-gray-200 to-gray-600">
-              <RevealText text="elevates your brand" delay={0.6} />
+              <RevealText text={services.headingLine2} delay={0.6} />
             </span>
           </h2>
         </div>
 
         {/* Services Grid */}
         <div className="grid md:grid-cols-2 gap-8 lg:gap-10">
-          {services.map((service) => (
+          {services.list.map((service) => (
             <ServiceCard key={service.id} service={service} inView={inView} />
           ))}
         </div>
@@ -222,12 +193,7 @@ const Services = () => {
           className="mt-32 pt-16 border-t border-white/5"
         >
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            {[
-              { value: 100, label: 'Projects Launched', suffix: '+' },
-              { value: 98, label: 'Client Retention', suffix: '%' },
-              { value: 24, label: 'Support Available', suffix: '/7' },
-              { value: 0, label: 'Missed Deadlines', suffix: '' }
-            ].map((stat, idx) => (
+            {services.impactStats.map((stat, idx) => (
               <motion.div
                 key={idx}
                 whileHover={{ y: -5 }}

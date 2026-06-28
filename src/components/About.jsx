@@ -1,5 +1,6 @@
 import React, { useRef, useEffect } from 'react';
 import { motion, useMotionValue, useTransform, useSpring, useInView, useAnimation, useMotionTemplate } from 'framer-motion';
+import { portfolioData } from '../data/portfolio';
 
 // Animated Number Counter
 const AnimatedCounter = ({ value, prefix = "", suffix = "", delay = 0 }) => {
@@ -88,6 +89,7 @@ const MagneticStat = ({ stat, idx, inView }) => {
 const About = () => {
   const ref = useRef(null);
   const inView = useInView(ref, { triggerOnce: true, threshold: 0.1 });
+  const { about } = portfolioData;
   
   // 3D Hover Image Effect
   const cardX = useMotionValue(0);
@@ -119,7 +121,7 @@ const About = () => {
           transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
           className="absolute top-20 whitespace-nowrap opacity-[0.02] text-[15rem] font-bold leading-none select-none"
         >
-          DEVELOPER DESIGNER CREATOR DEVELOPER DESIGNER CREATOR
+          {about.marqueeText}
         </motion.div>
         
         <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[40rem] h-[40rem] bg-gray-800/20 rounded-full blur-[120px] mix-blend-screen" />
@@ -161,7 +163,7 @@ const About = () => {
               <div className="absolute inset-0 bg-gradient-to-tr from-black/60 via-transparent to-transparent z-10" />
               
               <motion.img 
-                src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&auto=format&q=80"
+                src={about.image}
                 alt="Developer Working"
                 loading="lazy"
                 className="w-full h-[600px] object-cover transition-transform duration-1000 group-hover:scale-110"
@@ -172,7 +174,7 @@ const About = () => {
                 style={{ translateZ: 50 }}
                 className="absolute top-8 right-8 bg-black/50 backdrop-blur-md px-4 py-2 rounded-full border border-white/10 z-20"
               >
-                <span className="text-white text-xs font-medium tracking-wider">CREATIVE</span>
+                <span className="text-white text-xs font-medium tracking-wider">{about.badgeText}</span>
               </motion.div>
               
               <motion.div 
@@ -180,7 +182,7 @@ const About = () => {
                 className="absolute bottom-8 left-8 right-8 bg-gradient-to-r from-black/80 to-transparent p-6 rounded-2xl border-l border-t border-white/10 z-20"
               >
                 <p className="text-gray-300 text-sm font-light leading-relaxed">
-                  "Good design is obvious. Great design is transparent."
+                  {about.quote}
                 </p>
                 <div className="mt-4 w-12 h-px bg-gray-500" />
               </motion.div>
@@ -202,12 +204,14 @@ const About = () => {
                 className="h-[2px] bg-gray-600 mb-6"
               />
               <p className="text-gray-500 text-xs tracking-[0.3em] uppercase mb-4">
-                <RevealText text="Who I Am" delay={0.3} />
+                <RevealText text={about.whoIAmTag} delay={0.3} />
               </p>
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-light tracking-tight leading-[1.1]">
-                <RevealText text="Crafting digital" delay={0.4} /> <br />
-                <span className="font-medium bg-gradient-to-r from-gray-200 to-gray-500 bg-clip-text text-transparent">
-                  <RevealText text="experiences that matter" delay={0.6} />
+              <h2 className="text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-light tracking-tight leading-[1.15]">
+                <span className="block">
+                  <RevealText text={about.headingLine1} delay={0.4} />
+                </span>
+                <span className="block font-medium bg-gradient-to-r from-gray-200 to-gray-500 bg-clip-text text-transparent">
+                  <RevealText text={about.headingLine2} delay={0.6} />
                 </span>
               </h2>
             </div>
@@ -217,25 +221,19 @@ const About = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.8, delay: 0.8 }}
-              >
-                With over <span className="text-gray-200 font-medium">3 years</span> of hands-on experience, I've helped startups, agencies, and global brands bring their digital visions to life. I specialize in building high-performance <span className="text-gray-200 font-medium">Web Applications</span> and immersive websites.
-              </motion.p>
+                dangerouslySetInnerHTML={{ __html: about.paragraph1 }}
+              />
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.8, delay: 0.9 }}
-              >
-                Every project is a partnership. I focus on clean architecture, thoughtful micro-interactions, and <span className="text-gray-200 font-medium border-b border-gray-700 pb-1">invisible performance</span>.
-              </motion.p>
+                dangerouslySetInnerHTML={{ __html: about.paragraph2 }}
+              />
             </div>
 
             {/* Interactive Stats Grid */}
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4 pt-4">
-              {[
-                { value: 50, suffix: "+", label: "Projects", icon: "✦" },
-                { value: 100, suffix: "%", label: "Satisfaction", icon: "★" },
-                { value: 3, suffix: "Yrs", label: "Experience", icon: "⎋" }
-              ].map((stat, idx) => (
+              {about.stats.map((stat, idx) => (
                 <MagneticStat key={idx} stat={stat} idx={idx} inView={inView} />
               ))}
             </div>
@@ -251,7 +249,7 @@ const About = () => {
                 href="#contact"
                 className="group relative inline-flex items-center gap-4 text-sm tracking-widest text-white uppercase"
               >
-                <span className="relative z-10 font-medium">Start a project</span>
+                <span className="relative z-10 font-medium">{about.ctaText}</span>
                 <span className="w-10 h-10 rounded-full border border-gray-600 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all duration-300">
                   <span className="group-hover:translate-x-1 transition-transform duration-300">→</span>
                 </span>

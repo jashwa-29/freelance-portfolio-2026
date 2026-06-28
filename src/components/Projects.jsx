@@ -1,47 +1,10 @@
 import React, { useState } from 'react';
 import { motion, useSpring, useMotionValue } from 'framer-motion';
-
-const projects = [
-  {
-    id: 1,
-    title: 'LUMINA STUDIO',
-    category: 'Brand Experience',
-    year: '2024',
-    description: 'A digital sanctuary for contemporary art. Motion-driven storytelling that breathes life into static canvases.',
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1000&auto=format&q=80',
-    tech: ['React', 'Framer Motion', 'Three.js'],
-  },
-  {
-    id: 2,
-    title: 'VERTEX ANALYTICS',
-    category: 'Data Platform',
-    year: '2023',
-    description: 'Predictive analytics with soul. Complex data transformed into beautifully crafted interactive dashboards.',
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1000&auto=format&q=80',
-    tech: ['Next.js', 'D3.js', 'Tailwind'],
-  },
-  {
-    id: 3,
-    title: 'ECLIPSE PAYMENTS',
-    category: 'Fintech Solution',
-    year: '2023',
-    description: 'Invisible finance infrastructure. Powerful transactions masked by a stunningly minimalist interface.',
-    image: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?w=1000&auto=format&q=80',
-    tech: ['Node.js', 'React', 'Stripe'],
-  },
-  {
-    id: 4,
-    title: 'NORTHERN LIGHTS',
-    category: 'Travel & Tourism',
-    year: '2022',
-    description: 'A visual journey through the Arctic. Immersive storytelling driven by fluid cartography and photography.',
-    image: 'https://images.unsplash.com/photo-1530789253388-582c4815e7e7?w=1000&auto=format&q=80',
-    tech: ['Vue', 'GSAP', 'Mapbox'],
-  }
-];
+import { portfolioData } from '../data/portfolio';
 
 const Projects = () => {
   const [activeProject, setActiveProject] = useState(null);
+  const { projects } = portfolioData;
   
   // Custom Cursor for floating image
   const mouseX = useMotionValue(0);
@@ -83,7 +46,7 @@ const Projects = () => {
         transition={{ duration: 0.5, ease: "easeOut" }}
       >
         <div className="relative w-full h-full">
-          {projects.map((project) => (
+          {projects.list.map((project) => (
             <motion.img
               key={project.id}
               src={project.image}
@@ -117,15 +80,15 @@ const Projects = () => {
             viewport={{ once: true }}
             className="h-[2px] bg-gray-600 mb-6"
           />
-          <p className="text-gray-500 text-xs tracking-[0.4em] uppercase mb-4">Selected Work</p>
+          <p className="text-gray-500 text-xs tracking-[0.4em] uppercase mb-4">{projects.tagline}</p>
           <h2 className="text-5xl md:text-7xl lg:text-[6rem] font-light tracking-tight text-white leading-none">
-            Featured Projects
+            {projects.heading}
           </h2>
         </div>
 
         {/* Project List */}
         <div className="flex flex-col border-t border-gray-800">
-          {projects.map((project, idx) => (
+          {projects.list.map((project, idx) => (
             <motion.a 
               href="#"
               key={project.id}

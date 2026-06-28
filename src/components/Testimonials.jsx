@@ -1,32 +1,6 @@
 import React, { useRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform, useInView } from 'framer-motion';
-
-const testimonials = [
-  {
-    id: 1,
-    name: "Sarah Chen",
-    role: "Creative Director",
-    company: "Studio M",
-    text: "Alex brought our vision to life with incredible precision. A professional who understands that the difference is in the details.",
-    image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&q=80"
-  },
-  {
-    id: 2,
-    name: "Marcus Wright",
-    role: "Founder",
-    company: "Wright Digital",
-    text: "The attention to detail and quality of work is outstanding. The solutions provided were elegant, fast, and exactly what we needed.",
-    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&auto=format&q=80"
-  },
-  {
-    id: 3,
-    name: "Elena Rodriguez",
-    role: "Product Lead",
-    company: "Innovate Labs",
-    text: "One of the best developers I've collaborated with. Delivered exceptional results on time and communicated flawlessly.",
-    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&auto=format&q=80"
-  }
-];
+import { portfolioData } from '../data/portfolio';
 
 const RevealText = ({ text, delay = 0 }) => {
   const ref = useRef(null);
@@ -131,6 +105,7 @@ const TestimonialCard = ({ testimonial, index }) => {
 const Testimonials = () => {
   const sectionRef = useRef(null);
   const inView = useInView(sectionRef, { once: true, margin: "-100px" });
+  const { testimonials } = portfolioData;
 
   return (
     <section id="testimonials" ref={sectionRef} className="py-20 md:py-28 lg:py-32 relative bg-elegant-dark overflow-hidden">
@@ -151,18 +126,18 @@ const Testimonials = () => {
             transition={{ duration: 1 }}
             className="h-[2px] bg-gray-600 mx-auto mb-8"
           />
-          <p className="text-gray-500 text-xs tracking-[0.4em] uppercase mb-6">Trusted Partnerships</p>
+          <p className="text-gray-500 text-xs tracking-[0.4em] uppercase mb-6">{testimonials.tagline}</p>
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-light tracking-tight text-white leading-none">
-            <RevealText text="Kind words from" delay={0.2} /> <br />
+            <RevealText text={testimonials.headingLine1} delay={0.2} /> <br />
             <span className="font-medium text-transparent bg-clip-text bg-gradient-to-r from-gray-200 to-gray-500">
-              <RevealText text="valuable clients" delay={0.4} />
+              <RevealText text={testimonials.headingLine2} delay={0.4} />
             </span>
           </h2>
         </div>
 
         {/* The Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 perspective-1000">
-          {testimonials.map((t, i) => (
+          {testimonials.list.map((t, i) => (
             <TestimonialCard key={t.id} testimonial={t} index={i} />
           ))}
         </div>
@@ -176,7 +151,7 @@ const Testimonials = () => {
         >
           <div className="inline-flex items-center gap-4 text-xs tracking-[0.3em] text-gray-600 uppercase">
             <span className="h-px w-12 bg-gray-800" />
-            <span>Excellence by Design</span>
+            <span>{testimonials.trustSignal || 'Excellence by Design'}</span>
             <span className="h-px w-12 bg-gray-800" />
           </div>
         </motion.div>

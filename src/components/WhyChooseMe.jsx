@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import { motion, useInView, useMotionValue, useSpring, useMotionTemplate } from 'framer-motion';
+import { portfolioData } from '../data/portfolio';
 
 const BentoBox = ({ children, className, title, description, icon, delay = 0 }) => {
   const mouseX = useMotionValue(0);
@@ -66,6 +67,7 @@ const BentoBox = ({ children, className, title, description, icon, delay = 0 }) 
 const WhyChooseMe = () => {
   const sectionRef = useRef(null);
   const inView = useInView(sectionRef, { once: true, margin: "-100px" });
+  const { whyChooseMe } = portfolioData;
 
   return (
     <section id="why-choose-me" ref={sectionRef} className="py-20 md:py-28 lg:py-32 relative bg-elegant-dark overflow-hidden">
@@ -88,67 +90,28 @@ const WhyChooseMe = () => {
           />
           <p className="text-gray-500 text-xs tracking-[0.4em] uppercase mb-6 flex items-center gap-4">
             <span className="w-2 h-2 rounded-full bg-gray-500" />
-            Core Philosophy
+            {whyChooseMe.tagline}
           </p>
           <h2 className="text-4xl md:text-5xl lg:text-[5rem] font-light tracking-tight text-white leading-none">
-            The difference is <br />
+            {whyChooseMe.headingLine1} <br />
             <span className="font-medium text-transparent bg-clip-text bg-gradient-to-r from-gray-200 to-gray-500">
-              in the details.
+              {whyChooseMe.headingLine2}
             </span>
           </h2>
         </div>
 
         {/* The Bento Grid */}
         <div className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-6 auto-rows-[300px]">
-          
-          <BentoBox 
-            className="md:col-span-3 lg:col-span-4"
-            title="Surgical Precision"
-            description="Every line of code and every pixel is scrutinized. I don't just build; I craft digital artifacts with meticulous attention to detail."
-            icon="✦"
-            delay={0.1}
-          />
-          
-          <BentoBox 
-            className="md:col-span-3 lg:col-span-8"
-            title="Strategic Partnership"
-            description="I work as an extension of your team, not just a contractor. Your business goals drive my technical decisions from day one to launch."
-            icon="◈"
-            delay={0.2}
-          />
-
-          <BentoBox 
-            className="md:col-span-6 lg:col-span-7"
-            title="Bespoke Architecture"
-            description="No templates. No shortcuts. I design custom architectures tailored specifically to your unique challenges and growth trajectory."
-            icon="⎋"
-            delay={0.3}
-          />
-
-          <BentoBox 
-            className="md:col-span-3 lg:col-span-5"
-            title="Infinite Scalability"
-            description="Built to grow. My solutions use the latest cloud-native technologies to ensure you're ready for 1,000 or 1,000,000 users."
-            icon="∞"
-            delay={0.4}
-          />
-
-          <BentoBox 
-            className="md:col-span-3 lg:col-span-6"
-            title="Velocity & Performance"
-            description="Speed is a feature. I optimize every interaction for sub-second responses and buttery smooth animations that users love."
-            icon="⚡"
-            delay={0.5}
-          />
-
-          <BentoBox 
-            className="md:col-span-6 lg:col-span-6"
-            title="Radical Transparency"
-            description="Clear communication, transparent progress tracking, and no black boxes. You're always in control of the project status."
-            icon="▣"
-            delay={0.6}
-          />
-
+          {whyChooseMe.bentoBoxes.map((box, idx) => (
+            <BentoBox 
+              key={idx}
+              className={box.className}
+              title={box.title}
+              description={box.description}
+              icon={box.icon}
+              delay={box.delay}
+            />
+          ))}
         </div>
 
         {/* Footer Trust Signal */}
@@ -160,7 +123,7 @@ const WhyChooseMe = () => {
         >
           <div className="inline-flex items-center gap-4 text-xs tracking-[0.3em] text-gray-600 uppercase">
             <span className="h-px w-12 bg-gray-800" />
-            <span>Excellence by Design</span>
+            <span>{whyChooseMe.trustSignal}</span>
             <span className="h-px w-12 bg-gray-800" />
           </div>
         </motion.div>

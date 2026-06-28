@@ -1,38 +1,6 @@
 import React, { useRef, useEffect } from 'react';
 import { motion, useInView, useSpring, useTransform, useMotionValue } from 'framer-motion';
-
-const skillsData = [
-  {
-    category: 'Frontend Engineering',
-    icon: '◈',
-    skills: [
-      { name: 'React', level: 95 },
-      { name: 'Next.js', level: 90 },
-      { name: 'TypeScript', level: 88 },
-      { name: 'Framer Motion', level: 92 },
-      { name: 'Tailwind CSS', level: 96 }
-    ]
-  },
-  {
-    category: 'Backend & Systems',
-    icon: '⎋',
-    skills: [
-      { name: 'Node.js', level: 88 },
-      { name: 'Python', level: 84 },
-      { name: 'PostgreSQL', level: 86 },
-      { name: 'System Architecture', level: 80 }
-    ]
-  },
-  {
-    category: 'Creative & Workflow',
-    icon: '⚙',
-    skills: [
-      { name: 'UI/UX Design (Figma)', level: 85 },
-      { name: 'Three.js / WebGL', level: 75 },
-      { name: 'CI/CD Pipelines', level: 82 }
-    ]
-  }
-];
+import { portfolioData } from '../data/portfolio';
 
 const RevealText = ({ text, delay = 0 }) => {
   const ref = useRef(null);
@@ -139,6 +107,7 @@ const MagneticPill = ({ children }) => {
 const Skills = () => {
   const sectionRef = useRef(null);
   const inView = useInView(sectionRef, { once: true, margin: "-100px" });
+  const { skills } = portfolioData;
 
   return (
     <section id="skills" ref={sectionRef} className="py-20 md:py-28 lg:py-32 relative bg-elegant-dark overflow-hidden">
@@ -148,7 +117,7 @@ const Skills = () => {
         <div className="absolute top-1/2 left-0 w-[50rem] h-[50rem] bg-gradient-to-r from-gray-800/10 to-transparent rounded-full blur-[120px] mix-blend-screen -translate-y-1/2" />
         {/* Giant abstract watermark */}
         <div className="absolute top-20 right-[-10%] text-[20rem] font-bold text-white/[0.02] leading-none select-none rotate-90 origin-top-right whitespace-nowrap">
-          MASTERY
+          {skills.watermark}
         </div>
       </div>
 
@@ -162,18 +131,18 @@ const Skills = () => {
             transition={{ duration: 1 }}
             className="h-[2px] bg-gray-600 mb-6"
           />
-          <p className="text-gray-500 text-xs tracking-[0.4em] uppercase mb-4">Technical Mastery</p>
+          <p className="text-gray-500 text-xs tracking-[0.4em] uppercase mb-4">{skills.tagline}</p>
           <h2 className="text-5xl md:text-7xl lg:text-[6rem] font-light tracking-tight text-white leading-[1.1]">
-            <RevealText text="Tools of" delay={0.2} /> <br />
+            <RevealText text={skills.headingLine1} delay={0.2} /> <br />
             <span className="font-medium text-transparent bg-clip-text bg-gradient-to-r from-gray-300 to-gray-600">
-              <RevealText text="the trade" delay={0.4} />
+              <RevealText text={skills.headingLine2} delay={0.4} />
             </span>
           </h2>
         </div>
 
         {/* Skills Categories */}
         <div className="space-y-32">
-          {skillsData.map((category, catIdx) => (
+          {skills.list.map((category, catIdx) => (
             <div key={catIdx} className="grid lg:grid-cols-12 gap-12 lg:gap-20">
               
               {/* Category Sticky Title */}
@@ -197,7 +166,7 @@ const Skills = () => {
                     transition={{ duration: 0.8, delay: 0.2 }}
                     className="text-gray-400 font-light leading-relaxed max-w-sm hidden lg:block"
                   >
-                    Specialized expertise driving robust, scalable, and beautifully crafted digital solutions.
+                    {skills.categoryDescription}
                   </motion.p>
                 </div>
               </div>
@@ -226,10 +195,10 @@ const Skills = () => {
           className="mt-40 pt-20 border-t border-white/5 text-center"
         >
           <p className="text-gray-500 text-xs tracking-[0.4em] uppercase mb-12">
-            Continuous Evolution
+            {skills.continuousEvolution.tagline}
           </p>
           <div className="flex flex-wrap justify-center gap-4 md:gap-6 max-w-4xl mx-auto">
-            {['GraphQL', 'Jest', 'Docker', 'AWS', 'Prisma', 'GSAP', 'WebGL', 'Rust'].map((tool) => (
+            {skills.continuousEvolution.tools.map((tool) => (
               <MagneticPill key={tool}>
                 {tool}
               </MagneticPill>
